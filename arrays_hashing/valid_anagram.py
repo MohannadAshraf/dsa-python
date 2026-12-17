@@ -1,0 +1,12 @@
+# LeetCode 242 - Valid Anagram
+# Pattern: counting dict | Time O(n) | Space O(1) for 26 letters, O(k) for general Unicode
+
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        s_dict = {}
+        t_dict = {}
+        for char in s:
+            s_dict[char] = s_dict.get(char,0) + 1
+        for char in t:
+            t_dict[char] = t_dict.get(char,0) +1
+        return t_dict == s_dict
